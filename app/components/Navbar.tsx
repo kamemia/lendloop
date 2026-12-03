@@ -9,7 +9,7 @@ import {
     LuX,
     LuSearch,
     LuCircleUser,
-    LuShoppingCart,
+    LuLayoutDashboard,
     LuChevronDown,
     LuTag,
 } from 'react-icons/lu'
@@ -180,15 +180,23 @@ export default function Navbar() {
                                     </SignInButton>
                                 </Show>
                                 <Show when="signed-in">
+                                    <Link
+                                        href="/dashboard"
+                                        className={iconBtn}
+                                        aria-label="Dashboard"
+                                        title="Dashboard"
+                                    >
+                                        <LuLayoutDashboard {...iconProps} />
+                                    </Link>
                                     <div className="flex h-9 w-9 items-center justify-center">
-                                        <UserButton appearance={{ elements: { avatarBox: 'h-6 w-6' } }} />
+                                        <UserButton
+                                            userProfileMode="navigation"
+                                            userProfileUrl="/profile"
+                                            appearance={{ elements: { avatarBox: 'h-6 w-6' } }}
+                                        />
                                     </div>
                                 </Show>
                             </Suspense>
-
-                            <Link href="/cart" className={iconBtn} aria-label="Cart">
-                                <LuShoppingCart {...iconProps} />
-                            </Link>
                         </div>
                     </nav>
                     {searchOpen && (
