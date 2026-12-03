@@ -1,4 +1,6 @@
-import { query, internalMutation } from "./_generated/server";
+import { query, internalMutation, mutation } from "./_generated/server";
+import { v } from "convex/values";
+import { categoryValidator, conditionValidator } from "./constants";
 
 export const get = query({
     args: {},
@@ -7,6 +9,40 @@ export const get = query({
         return tools;
     },
 });
+
+export const create = mutation({
+  args: {
+    name: v.string(),
+    category: categoryValidator,
+    condition: conditionValidator,
+    description: v.string(),
+  }, 
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) {
+      throw new Error("Not authenticated");
+    }
+
+    return await ctx.db.insert("tools", {
+      ownerId: identity.subject,
+      available: true,
+      ...args,
+    });
+  }
+})
+
+export const myTools = query({
+  args: {},
+  handler: async (ctx) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) {
+      throw new Error("Not authenticated");
+    }
+
+    const tools = await ctx.db.query("tools").filter((q) => q.eq(q.field("ownerId"), identity.subject)).collect();
+    return tools;
+  }
+})
 
 export const seed = internalMutation({
   args: {},
