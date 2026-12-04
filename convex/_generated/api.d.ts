@@ -9,6 +9,7 @@
  */
 
 import type * as constants from "../constants.js";
+import type * as loans from "../loans.js";
 import type * as tools from "../tools.js";
 
 import type {
@@ -19,6 +20,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   constants: typeof constants;
+  loans: typeof loans;
   tools: typeof tools;
 }>;
 

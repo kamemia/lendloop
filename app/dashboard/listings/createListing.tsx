@@ -35,6 +35,7 @@ export function CreateToolDialog() {
 
     const [loading, setLoading] = useState(false)
     const [open, setOpen] = useState(false)
+    
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault()
@@ -115,11 +116,10 @@ export function CreateToolDialog() {
 
                         <Field>
                             <Label htmlFor="category">Category</Label>
-                            <Select name="category" required>
+                            <Select name="category" items={CATEGORIES} required>
                                 <SelectTrigger id="category">
                                     <SelectValue placeholder="Pick a category" />
                                 </SelectTrigger>
-
                                 <SelectContent>
                                     {CATEGORIES.map((c) => (
                                         <SelectItem key={c.value} value={c.value}>
@@ -132,7 +132,7 @@ export function CreateToolDialog() {
 
                         <Field>
                             <Label htmlFor="condition">Condition</Label>
-                            <Select name="condition" required>
+                            <Select name="condition" items={CONDITIONS} required>
                                 <SelectTrigger id="condition">
                                     <SelectValue placeholder="Pick a condition" />
                                 </SelectTrigger>

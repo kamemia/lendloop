@@ -20,8 +20,18 @@ export const categoryValidator = v.union(
   v.literal("other"),
 );
 
+export const loanStatusValidator = v.union(
+  v.literal("pending"),
+  v.literal("requested"),
+  v.literal("approved"),
+  v.literal("declined"),
+  v.literal("cancelled"),
+  v.literal("returned"),
+);
+
 export type Condition = Infer<typeof conditionValidator>;
 export type Category = Infer<typeof categoryValidator>;
+export type LoanStatus = Infer<typeof loanStatusValidator>;
 
 export const CONDITIONS: { value: Condition; label: string }[] = [
   { value: "new", label: "New" },
@@ -42,3 +52,8 @@ export const CATEGORIES: { value: Category; label: string }[] = [
   { value: "cycling", label: "Cycling" },
   { value: "other", label: "Other" },
 ];
+
+export const getLabel = <T extends { value: string; label: string }>(
+  list: T[],
+  value: string,
+) => list.find((i) => i.value === value)?.label ?? value;

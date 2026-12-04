@@ -10,6 +10,8 @@ export const get = query({
     },
 });
 
+
+
 export const create = mutation({
   args: {
     name: v.string(),
@@ -25,6 +27,8 @@ export const create = mutation({
 
     return await ctx.db.insert("tools", {
       ownerId: identity.subject,
+      ownerName: identity.name || "",
+      ownerEmail: identity.email || "",
       available: true,
       ...args,
     });
@@ -59,6 +63,8 @@ export const seed = internalMutation({
     for (const [name, category] of samples) {
       await ctx.db.insert("tools", {
         ownerId: "seed",
+        ownerName: "Seed User",
+        ownerEmail: "seed@mail.com",
         name,
         category,
         condition: "good",
