@@ -29,7 +29,7 @@ export const request = mutation({
             ownerEmail: tool.ownerEmail,
             borrowerId: identity.subject,
             borrowerName: identity.name ?? "Unknown",
-            borrowerEmail: identity.email,
+            borrowerEmail: identity.email ?? "Unknown",
             startDate,
             endDate,
             status: "requested",

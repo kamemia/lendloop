@@ -25,6 +25,7 @@ export const create = mutation({
       throw new Error("Not authenticated");
     }
 
+
     return await ctx.db.insert("tools", {
       ownerId: identity.subject,
       ownerName: identity.name || "",

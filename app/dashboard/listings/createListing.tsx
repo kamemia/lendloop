@@ -25,6 +25,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
+import { toast, Toast } from "@/components/ui/toast"
 
 import { api } from "../../../convex/_generated/api"
 import { CATEGORIES, CONDITIONS } from "../../../convex/constants"
@@ -35,9 +36,9 @@ export function CreateToolDialog() {
 
     const [loading, setLoading] = useState(false)
     const [open, setOpen] = useState(false)
-    
 
-    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+
+    async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
 
         const form = e.currentTarget
@@ -49,13 +50,15 @@ export function CreateToolDialog() {
         const condition = data.get("condition") as typeof CONDITIONS[number]["value"]
 
         if (!name || !description || !category || !condition) {
-            alert("Please fill in all fields.")
+            toast.add({
+                type: "error",
+                description: "Please fill out all fields.",
+            })
             return
         }
 
         try {
             setLoading(true)
-
             await createTool({
                 name,
                 description,
@@ -64,15 +67,18 @@ export function CreateToolDialog() {
             })
 
             form.reset()
+            toast.add({
+                type: "success",
+                description: `${name} listed`,
+            })
             setOpen(false)
 
         } catch (error) {
             console.error("Failed to create listing:", error)
-            alert(
-                error instanceof Error
-                    ? error.message
-                    : "Something went wrong. Please try again."
-            )
+            toast.add({
+                type: "error",
+                description: "Failed to create listing. Please try again.",
+            })
         } finally {
             setLoading(false)
         }

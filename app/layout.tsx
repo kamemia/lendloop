@@ -3,6 +3,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 import ConvexClientProvider from './components/ConvexClientProvider'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
+import { Toaster } from "@/components/ui/toast"
 
 
 const geistSans = Geist({
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ClerkProvider>
           <ConvexClientProvider>
             {children}
+            <Toaster/>
           </ConvexClientProvider>
         </ClerkProvider>
       </body>
