@@ -137,7 +137,7 @@ export default function Navbar() {
                         <Link
                             href="/"
                             onMouseEnter={() => isDesktop() && closeMenu()}
-                            className="px-2 text-xl font-extrabold tracking-tight text-black md:border-r md:border-neutral-200 md:px-5 md:py-3.5"
+                            className="px-2 text-xl font-bold  text-black md:border-r md:border-neutral-200 md:px-5 md:py-3.5"
                         >
                             Lendloop
                         </Link>
