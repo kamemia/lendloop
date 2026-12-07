@@ -2,7 +2,7 @@
 
 ![Hero Section](public/hero.png)
 
-LendLoop is a neighborhood tool-lending board that helps people share
+Lendloop is a neighborhood tool-lending board that helps people share
 tools within their communities. Members can list tools they are willing
 to lend, discover tools shared by neighbors, request to borrow them for
 a date range, and manage the lending process.
