@@ -9,7 +9,7 @@ import {
     LuX,
     LuSearch,
     LuCircleUser,
-    LuShoppingCart,
+    LuLayoutDashboard,
     LuChevronDown,
     LuTag,
 } from 'react-icons/lu'
@@ -33,17 +33,12 @@ const BROWSE_GROUPS: Item[][] = [
             ],
         },
     ],
-    // [
-    //     { label: 'Electronics', href: '/browse/electronics' },
-    //     { label: 'Outdoors', href: '/browse/outdoors' },
-    // ],
-    // [{ label: 'New listings', href: '/browse/new', highlight: true }],
-    // [{ label: 'All items', href: '/browse' }],
+   
 ]
 
 const BAR_LINKS = [
     { label: 'About', href: '/about' },
-    { label: 'How it works', href: '/how-it-works' },
+    { label: 'Integrations', href: '#integrations' },
 ]
 
 const PANEL_IMAGE = ''
@@ -137,7 +132,7 @@ export default function Navbar() {
                         <Link
                             href="/"
                             onMouseEnter={() => isDesktop() && closeMenu()}
-                            className="px-2 text-xl font-extrabold tracking-tight text-black md:border-r md:border-neutral-200 md:px-5 md:py-3.5"
+                            className="px-2 text-xl font-bold  text-black md:border-r md:border-neutral-200 md:px-5 md:py-3.5"
                         >
                             Lendloop
                         </Link>
@@ -180,15 +175,23 @@ export default function Navbar() {
                                     </SignInButton>
                                 </Show>
                                 <Show when="signed-in">
+                                    <Link
+                                        href="/dashboard"
+                                        className={iconBtn}
+                                        aria-label="Dashboard"
+                                        title="Dashboard"
+                                    >
+                                        <LuLayoutDashboard {...iconProps} />
+                                    </Link>
                                     <div className="flex h-9 w-9 items-center justify-center">
-                                        <UserButton appearance={{ elements: { avatarBox: 'h-6 w-6' } }} />
+                                        <UserButton
+                                            userProfileMode="navigation"
+                                            userProfileUrl="/profile"
+                                            appearance={{ elements: { avatarBox: 'h-6 w-6' } }}
+                                        />
                                     </div>
                                 </Show>
                             </Suspense>
-
-                            <Link href="/cart" className={iconBtn} aria-label="Cart">
-                                <LuShoppingCart {...iconProps} />
-                            </Link>
                         </div>
                     </nav>
                     {searchOpen && (
@@ -230,7 +233,7 @@ export default function Navbar() {
                                             className={`space-y-2 ${i > 0 ? 'mt-4 border-t border-neutral-200 pt-4' : ''}`}
                                         >
                                             {group.map((item) => (
-                                                <div key={item.href}>
+                                                <div key={item.label}>
                                                     <Link
                                                         href={item.href}
                                                         className="flex items-center gap-3 text-[17px] font-semibold text-black transition-colors hover:text-neutral-500"
@@ -245,7 +248,7 @@ export default function Navbar() {
                                                     {item.children && (
                                                         <ul className="ml-4 mt-2 space-y-1.5">
                                                             {item.children.map((c) => (
-                                                                <li key={c.href}>
+                                                                <li key={c.label}>
                                                                     <Link
                                                                         href={c.href}
                                                                         className="text-[15px] font-medium text-neutral-900 transition-colors hover:text-neutral-500"

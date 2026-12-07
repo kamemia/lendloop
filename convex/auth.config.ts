@@ -6,7 +6,7 @@ export default {
     {
       // See https://docs.convex.dev/auth/clerk#configuring-dev-and-prod-instances
       domain: env.CLERK_JWT_ISSUER_DOMAIN,
-      applicationID: "lendloop",
+      applicationID: "convex",
     },
   ]
 } satisfies AuthConfig;

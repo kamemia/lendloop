@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { ClerkProvider } from '@clerk/nextjs'
 import ConvexClientProvider from './components/ConvexClientProvider'
 import { Geist, Geist_Mono } from 'next/font/google'
-import Navbar from './components/Navbar'
 import './globals.css'
+import { Toaster } from "@/components/ui/toast"
 
 
 const geistSans = Geist({
@@ -27,9 +27,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
-          <Navbar />
           <ConvexClientProvider>
             {children}
+            <Toaster/>
           </ConvexClientProvider>
         </ClerkProvider>
       </body>

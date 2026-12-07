@@ -8,13 +8,21 @@
  * @module
  */
 
+import type * as constants from "../constants.js";
+import type * as loans from "../loans.js";
+import type * as tools from "../tools.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  constants: typeof constants;
+  loans: typeof loans;
+  tools: typeof tools;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
